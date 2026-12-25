@@ -1,0 +1,919 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>siosse dev — сайты, онлайн-запись и Telegram-боты</title>
+<meta name="description" content="Сайты, онлайн-запись и Telegram-боты для бизнеса и брендов. Рестораны, недвижимость, клиники, бьюти, детейлинг, барбершопы и SaaS. Запуск за 1–2 дня.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="siosse dev — сайты, онлайн-запись и Telegram-боты">
+<meta property="og:description" content="32 готовых концепта первых экранов, сайты под ключ, онлайн-запись и Telegram-боты для бизнеса. Запуск от 1–2 дней.">
+<meta property="og:image" content="https://kslpvmatvej-creator.github.io/siosse/assets/og-cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" as="image" href="./assets/cases/tpl-arpeggio.webp">
+<link rel="preload" as="image" href="./assets/cases/tpl-dentacure.webp">
+<link rel="preload" as="image" href="./assets/cases/tpl-agent-kit.webp">
+<link rel="preload" as="image" href="./assets/cases/tpl-apex-physique.webp">
+<link rel="preload" as="image" href="./assets/cases/tpl-corvo.webp">
+<link rel="preload" as="image" href="./assets/cases/ru-final-banya-book.webp">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#050506;
+  --card:#0b0b0d;
+  --line:#ffffff16;
+  --muted:#9598a1;
+  --platinum:#f2efe9;
+  --champagne:#cfc6b8;
+  --silver:#a8acb8;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{background:var(--bg);color:#fff;font:15px/1.5 'Plus Jakarta Sans',system-ui,sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+img{display:block;max-width:100%}
+:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.mono{font-family:'JetBrains Mono',monospace;font-size:12px}
+
+/* Scroll progress bar (platinum monochrome) */
+#scroll-bar{position:fixed;top:0;left:0;height:2px;width:0%;z-index:50;background:linear-gradient(90deg,transparent,#ffffffd9,var(--champagne));box-shadow:0 0 12px rgba(255,255,255,.45);pointer-events:none}
+
+/* Preloader curtain */
+#loader{position:fixed;inset:0;z-index:100;background:#050506;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;transition:transform .85s var(--ease),opacity .6s ease;pointer-events:all}
+#loader.done{transform:translateY(-100%);opacity:0;pointer-events:none}
+.ld-brand{font-size:clamp(1.3rem,3vw,2.1rem);font-weight:700;letter-spacing:.2em;text-transform:uppercase;display:flex;align-items:center;gap:12px;color:var(--platinum)}
+.ld-brand i{width:9px;height:9px;border-radius:2px;transform:rotate(45deg);background:linear-gradient(135deg,#fff,var(--champagne));box-shadow:0 0 18px rgba(255,255,255,.45)}
+.ld-bar{width:min(240px,58vw);height:1.5px;background:#ffffff1a;border-radius:99px;overflow:hidden}
+.ld-bar span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--champagne),#fff);transition:width .65s var(--ease)}
+.ld-num{color:var(--muted);letter-spacing:.16em}
+
+/* Custom magnetic cursor (desktop fine pointer only) */
+#cursor{position:fixed;top:0;left:0;z-index:60;pointer-events:none;opacity:0;transform:translate(-50%,-50%);transition:opacity .25s,width .28s var(--ease),height .28s var(--ease),background .25s,border-color .25s;width:30px;height:30px;border-radius:99px;border:1px solid rgba(255,255,255,.38);backdrop-filter:blur(2px);display:grid;place-items:center;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#050506}
+#cursor.active{opacity:1}
+#cursor.hover-btn{width:44px;height:44px;border-color:rgba(255,255,255,.78);background:rgba(255,255,255,.07)}
+#cursor.hover-card{width:92px;height:34px;background:#fff;border-color:#fff;box-shadow:0 10px 30px rgba(0,0,0,.55)}
+#cursor span{opacity:0;transform:scale(.8);transition:.2s}
+#cursor.hover-card span{opacity:1;transform:scale(1)}
+@media (hover:none),(pointer:coarse){#cursor{display:none!important}}
+
+/* Subtle architectural grain */
+body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:40;opacity:.025;background-image:radial-gradient(#fff 1px,transparent 0);background-size:24px 24px}
+
+/* Pills & buttons with platinum sweep */
+.pill{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border-radius:99px;border:1px solid #ffffff22;background:#ffffff0b;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:inset 0 1px #ffffff24;font-weight:600;font-size:14px;transition:transform .35s var(--ease),border-color .3s,background .3s,color .3s,box-shadow .3s;white-space:nowrap;max-width:100%}
+.pill:after{content:"";position:absolute;inset:0;transform:translateX(-110%) skewX(-20deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.22),transparent);transition:transform .65s var(--ease);pointer-events:none}
+.pill:hover:after{transform:translateX(120%) skewX(-20deg)}
+.pill:hover{transform:translateY(-2px);border-color:#fff8;box-shadow:0 12px 30px -12px rgba(255,255,255,.22)}
+.pill.on{background:#fff;color:#050506;border-color:#fff}
+.pill.on:after{background:linear-gradient(90deg,transparent,rgba(0,0,0,.1),transparent)}
+.pill.ghost{background:transparent;border-color:#ffffff2b}
+.pill.sm{min-height:36px;padding:0 15px;font-size:12.5px}
+.kicker{white-space:nowrap;text-align:center;line-height:1.25;padding:7px 16px;min-height:34px;border-color:#ffffff24;background:rgba(255,255,255,.05);color:#dcdad4}
+.dot{width:7px;height:7px;border-radius:50%;background:#fff;box-shadow:0 0 0 0 rgba(255,255,255,.65);animation:pulse 2.2s infinite;flex:none}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,255,255,.65)}70%{box-shadow:0 0 0 8px rgba(255,255,255,0)}100%{box-shadow:0 0 0 0 rgba(255,255,255,0)}}
+
+/* Header */
+header{position:fixed;inset:0 0 auto;z-index:30;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:12px 4vw;gap:10px;background:#0505068c;backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border-bottom:1px solid #ffffff12;transition:all .35s var(--ease)}
+header.scrolled{padding:9px 4vw;background:#050506d9;border-bottom-color:#ffffff1f}
+.brand{font-weight:700;letter-spacing:-.01em;display:flex;align-items:center;gap:9px;white-space:nowrap}
+.brand-mark{width:9px;height:9px;border-radius:2px;background:linear-gradient(135deg,#fff,var(--champagne));transform:rotate(45deg);display:inline-block;flex:none}
+header nav{display:flex;gap:28px;color:#a9abb0;justify-content:center}
+header nav a{position:relative;transition:color .25s}
+header nav a:after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:1px;background:#fff;transform:scaleX(0);transform-origin:right;transition:transform .35s var(--ease)}
+header nav a:hover{color:#fff}
+header nav a:hover:after{transform:scaleX(1);transform-origin:left}
+.h-right{display:flex;gap:10px;justify-content:flex-end;align-items:center}
+
+/* Hero + Liquid Platinum Typography + 3D Showcase */
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:106px 20px 26px;overflow:hidden}
+canvas#bg{position:absolute;inset:0;width:100%;height:100%;-webkit-mask:linear-gradient(#000 78%,#0000);mask:linear-gradient(#000 78%,#0000)}
+.hero-orb{position:absolute;width:min(720px,92vw);height:min(720px,92vw);border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.09),rgba(207,198,184,.05) 45%,transparent 70%);filter:blur(70px);top:8%;left:50%;transform:translateX(-50%);pointer-events:none;animation:orbFloat 12s ease-in-out infinite alternate}
+@keyframes orbFloat{from{transform:translate(-52%,-4%) scale(1)}to{transform:translate(-48%,4%) scale(1.07)}}
+.hero>:not(canvas):not(.hero-orb){position:relative;z-index:2}
+h1{font-size:clamp(2.05rem,4.9vw,4.55rem);line-height:1.06;letter-spacing:-.04em;font-weight:700;max-width:15em;margin:20px 0 16px;text-wrap:balance;text-shadow:0 8px 42px rgba(0,0,0,.9)}
+/* Pure Luxury Platinum / Champagne Metallic Shimmer — zero acid green */
+.grad-text{background:linear-gradient(102deg,#ffffff 8%,#9a9da6 32%,#ffffff 50%,#cfc6b8 72%,#ffffff 94%);background-size:220% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shimmerText 8s linear infinite}
+@keyframes shimmerText{to{background-position:220% center}}
+.hero p{color:#b7bac3;max-width:36em;font-size:16px;line-height:1.6;text-wrap:balance;margin-inline:auto}
+.row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.hero .cta-row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:26px}
+
+/* Entrance animations */
+.hero .kicker,.hero h1,.hero p,.hero .cta-row,.hero-showcase{opacity:0;transform:translateY(24px);filter:blur(6px);transition:opacity .9s var(--ease),transform .9s var(--ease),filter .9s var(--ease)}
+body.ready .hero .kicker{opacity:1;transform:none;filter:none;transition-delay:.05s}
+body.ready .hero h1{opacity:1;transform:none;filter:none;transition-delay:.16s}
+body.ready .hero p{opacity:1;transform:none;filter:none;transition-delay:.27s}
+body.ready .hero .cta-row{opacity:1;transform:none;filter:none;transition-delay:.38s}
+body.ready .hero-showcase{opacity:1;transform:none;filter:none;transition-delay:.5s}
+
+/* 3D Perspective Showcase Strip inside Hero */
+.hero-showcase{width:100vw;margin-top:42px;perspective:1200px;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 10%,#000 90%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 10%,#000 90%,transparent 100%)}
+.hero-track{display:flex;gap:18px;width:max-content;transform:rotateX(7deg);transform-style:preserve-3d;animation:marqueeSlow 50s linear infinite}
+.hero-showcase:hover .hero-track{animation-play-state:paused}
+@keyframes marqueeSlow{from{transform:rotateX(7deg) translate3d(0,0,0)}to{transform:rotateX(7deg) translate3d(-50%,0,0)}}
+.mini-shot{width:300px;aspect-ratio:16/10;border-radius:14px;overflow:hidden;border:1px solid #ffffff26;background:#0e0e11;box-shadow:0 24px 54px rgba(0,0,0,.85),inset 0 1px 0 #ffffff24;position:relative;flex:none;cursor:pointer;transition:transform .45s var(--ease),border-color .3s,box-shadow .4s}
+.mini-shot img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .5s var(--ease)}
+.mini-shot:hover{transform:translateY(-10px) scale(1.04);border-color:#fff9;box-shadow:0 28px 60px rgba(255,255,255,.14)}
+.mini-shot:hover img{transform:scale(1.04)}
+.mini-cap{position:absolute;inset:auto 8px 8px;padding:6px 10px;border-radius:9px;background:rgba(6,6,8,.82);backdrop-filter:blur(10px);border:1px solid #ffffff1f;font-size:11px;font-weight:600;display:flex;justify-content:space-between;align-items:center;gap:8px;opacity:0;transform:translateY(6px);transition:.28s var(--ease)}
+.mini-shot:hover .mini-cap{opacity:1;transform:none}
+.mini-cap span{color:var(--champagne);font-family:'JetBrains Mono',monospace;font-size:10px}
+
+.scroll{margin-top:22px;color:#8b8e94;font-size:12px;display:inline-flex;flex-direction:column;align-items:center}
+.scroll i{display:block;width:20px;height:32px;border:1.5px solid #888;border-radius:12px;margin:0 auto 6px;position:relative}
+.scroll i:after{content:"";position:absolute;left:7.5px;top:6px;width:2px;height:7px;background:#fff;animation:s 1.6s infinite}
+@keyframes s{to{transform:translateY(9px);opacity:0}}
+
+/* Infinite Kinetic Niche Ticker */
+.ticker{border-top:1px solid #ffffff12;border-bottom:1px solid #ffffff12;background:linear-gradient(90deg,#070709,#0d0d10,#070709);padding:14px 0;overflow:hidden;white-space:nowrap;user-select:none}
+.ticker-track{display:inline-flex;gap:34px;animation:tick 34s linear infinite;font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:#a7aab3}
+.ticker:hover .ticker-track{animation-play-state:paused}
+.ticker-track b{color:var(--champagne);font-weight:700}
+@keyframes tick{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
+
+/* Sections & Scroll Reveal */
+section{max-width:1260px;margin:auto;padding:88px 20px 0}
+.reveal{opacity:0;transform:translateY(28px);filter:blur(6px);transition:opacity .75s var(--ease),transform .75s var(--ease),filter .75s var(--ease)}
+.reveal.in{opacity:1;transform:none;filter:none}
+h2{font-size:clamp(1.85rem,4.3vw,3.5rem);letter-spacing:-.04em;line-height:1.08;text-align:center;margin-bottom:14px;font-weight:700}
+.lead{color:var(--muted);text-align:center;max-width:44em;margin:0 auto 26px;font-size:15.5px}
+
+/* KPI Stats Strip */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:0 auto 52px}
+.stat{border-radius:22px;border:1px solid var(--line);background:linear-gradient(160deg,#ffffff09,#ffffff02);padding:20px 22px;display:flex;flex-direction:column;gap:4px;transition:border-color .3s,transform .3s var(--ease)}
+.stat:hover{border-color:#ffffff36;transform:translateY(-3px)}
+.stat b{font-size:clamp(1.65rem,3vw,2.5rem);letter-spacing:-.04em;background:linear-gradient(135deg,#fff,var(--champagne));-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat span{color:var(--muted);font-size:13px;line-height:1.35}
+
+/* Filter bars */
+.filter-wrap{display:flex;flex-direction:column;align-items:center;gap:12px;width:100%}
+.niche-row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.niche-btn{padding:7px 14px;border-radius:99px;font-size:12.5px;color:#a5a8b2;border:1px solid #ffffff16;background:#ffffff05;transition:.25s var(--ease);white-space:nowrap}
+.niche-btn:hover{color:#fff;border-color:#ffffff40;transform:translateY(-1px)}
+.niche-btn.on{background:#fff;color:#050506;border-color:#fff;font-weight:600}
+
+/* Portfolio Grid + 3D Tilt Cards */
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:30px}
+.card{position:relative;border-radius:28px;border:1px solid var(--line);background:radial-gradient(520px at var(--mouse-x,-999px) var(--mouse-y,-999px),#ffffff14,#0000 60%),var(--card);padding:14px;min-width:0;transform-style:preserve-3d;transition:transform .45s var(--ease),border-color .35s,box-shadow .45s}
+.card:before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;background:radial-gradient(380px at var(--mouse-x,-999px) var(--mouse-y,-999px),rgba(255,255,255,.55),rgba(207,198,184,.25) 35%,#0000 68%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+#works .card{transition:opacity .65s var(--ease),transform .38s var(--ease),filter .65s var(--ease),border-color .35s,box-shadow .4s}
+#works .card.reveal{opacity:0;transform:translateY(28px) scale(.98);filter:blur(6px)}
+#works .card.reveal.in{opacity:1;transform:none;filter:none}
+#works .card:hover{border-color:#ffffff33;box-shadow:0 28px 70px -24px rgba(0,0,0,.95),0 0 36px -18px rgba(255,255,255,.16)}
+.meta{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;padding:16px 8px 6px}
+.meta h3{font-size:18.5px;letter-spacing:-.02em;margin-bottom:4px}
+.meta small{color:#8e919a;display:block;font-size:13px;line-height:1.45}
+.meta .pill{flex:none;margin-top:2px}
+.badge{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:99px;font-size:11px;font-weight:600;color:var(--champagne);background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);margin-bottom:7px}
+.stage{height:430px;border-radius:18px;background:radial-gradient(90% 60% at 50% 0,#25262a,#08080a 75%);padding:16px;display:flex;justify-content:center;align-items:center;overflow:hidden;cursor:pointer;position:relative}
+.frame{width:100%;max-width:100%;display:flex;flex-direction:column;border-radius:14px;overflow:hidden;border:1px solid #ffffff2b;background:#08080a;box-shadow:0 30px 60px #000c;transition:width .6s cubic-bezier(.7,0,.2,1),border-radius .6s;container-type:inline-size}
+.frame.ph{width:360px;border-radius:36px;border:7px solid #232428}
+.bar{display:flex;gap:6px;align-items:center;padding:9px 12px;border-bottom:1px solid #ffffff12;color:#777;flex:none;background:#0d0d10}
+.bar i{width:8px;height:8px;border-radius:9px;background:#55575d}
+.bar span{margin:auto;font-size:11px;letter-spacing:.02em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:75%}
+.body{flex:1;overflow:auto;scrollbar-width:thin;display:flex;flex-direction:column;background:#0a0a0c}
+.shot{display:block;width:100%;height:auto;flex:none;transition:transform .65s var(--ease)}
+.card:hover .shot-wrap img{transform:scale(1.03)}
+.shot-wrap{flex:1;overflow:hidden;background:#0a0a0c}
+.shot-wrap img{width:100%;height:auto;display:block;transition:transform .65s var(--ease)}
+.frame.clean{height:auto;width:100%;justify-content:center;background:transparent;border:0;box-shadow:none}
+.frame.clean .shot-wrap{flex:none;background:transparent;overflow:hidden;border-radius:12px;box-shadow:0 22px 50px rgba(0,0,0,.65)}
+
+/* Interactive demo widgets */
+.wid{padding:18px;display:flex;flex-direction:column;gap:10px;margin:auto;width:100%;max-width:460px}
+.wid label{color:#8b8e94;font-size:12px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:8px}
+.tile{border:1px solid #ffffff17;border-radius:12px;padding:10px;background:linear-gradient(150deg,#ffffff12,#ffffff03);text-align:center;font-size:12px;color:#fff;transition:.2s}
+.tile.on{border-color:#fff;background:#ffffff24}
+.btn{background:#fff;color:#08080a;border-radius:30px;font-weight:700;font-size:12px;padding:10px 16px;min-height:38px}
+.ok{text-align:center;margin:auto;padding:20px;animation:in .5s}
+.ok i{font-style:normal;display:grid;place-items:center;width:70px;height:70px;border-radius:50%;background:#fff;color:#000;font-size:32px;margin:0 auto 16px}
+@keyframes in{from{opacity:0;transform:translateY(14px)}}
+.tg-head{display:flex;gap:10px;align-items:center;padding:10px 14px;background:#17191d;flex:none}
+.tg-head i{font-style:normal;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(#eee,#777);color:#000;font-weight:700}
+.tg-head small{display:block;color:#888}
+.chat{flex:1;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:8px;font-size:13px;background:radial-gradient(#ffffff0d 1px,#0000 1px) 0 0/18px 18px,#0b0d10;min-height:280px}
+.msg{background:#1c1f24;border-radius:14px 14px 14px 4px;padding:9px 12px;max-width:88%;align-self:flex-start;white-space:pre-line;animation:in .35s}
+.msg.me{align-self:flex-end;background:#e7e9ed;color:#000;border-radius:14px 14px 4px}
+.kb{display:grid;grid-template-columns:1fr 1fr;gap:5px;flex:none;padding:0 0 4px}
+.kb button{background:#ffffff17;border-radius:9px;min-height:38px;padding:6px 8px;font-size:12px;color:#fff;transition:.2s}
+.kb button:hover{background:#ffffff2b}
+.kb button:only-child{grid-column:1/-1}
+
+/* Bento & Formats */
+.bento{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:minmax(210px,auto);gap:18px}
+.bento .card{padding:26px;display:flex;flex-direction:column;justify-content:space-between;gap:16px}
+.bento h3{font-size:21px;letter-spacing:-.02em}
+.bento p{color:#9a9da3}
+.w2{grid-column:span 2}.h2{grid-row:span 2}
+.formats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:22px}
+.fmt{padding:26px;display:flex;flex-direction:column;justify-content:space-between;gap:16px}
+.fmt-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.fmt-time{font-size:11.5px;color:var(--champagne);padding:4px 10px;border-radius:99px;border:1px solid #ffffff1c;background:#ffffff07}
+.fmt h3{font-size:20px;letter-spacing:-.02em}
+.fmt p{color:#9a9da3;font-size:14px;line-height:1.5}
+.fmt ul{list-style:none;display:grid;gap:7px;color:#d6d8de;font-size:13.5px}
+.fmt li:before{content:"— ";color:var(--champagne)}
+.bars{display:flex;gap:6px;align-items:flex-end;height:90px}
+.bars i{flex:1;background:linear-gradient(#fff,rgba(255,255,255,.08));border-radius:6px;animation:b 2.4s ease-in-out infinite alternate}
+@keyframes b{from{height:20%}to{height:100%}}
+.steps{list-style:none;display:grid;gap:12px}
+.steps li{display:flex;gap:12px;align-items:center;color:#d7d8dc}
+.steps b{width:34px;height:34px;border:1px solid #fff3;border-radius:50%;display:grid;place-items:center;flex:none;color:#fff}
+
+/* Contact & Footer */
+.contact{padding:48px 32px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;background:radial-gradient(600px at 85% 20%,rgba(255,255,255,.07),transparent 65%),#0b0b0e}
+.contact h2{text-align:left;margin:0;font-size:clamp(1.75rem,3.5vw,3rem)}
+.contact p{color:#aeb0b6;margin-top:10px;max-width:34em}
+.contact .actions{display:flex;gap:10px;flex-wrap:wrap}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;color:#7f828a;padding:34px 20px 44px;max-width:1260px;margin:0 auto;font-size:13px}
+.foot a:hover{color:#fff}
+.foot-links{display:flex;gap:18px;flex-wrap:wrap}
+
+/* Dialog Modal (Desktop hero mockup + optional Live Demo, no mobile frame toggle) */
+dialog{margin:auto;width:min(1120px,calc(100% - 20px));max-height:94dvh;border:1px solid #ffffff24;border-radius:26px;background:#0b0b0e;color:#fff;padding:22px;overflow:auto;box-shadow:0 40px 120px #000}
+dialog[open]{animation:dlgIn .35s var(--ease)}
+@keyframes dlgIn{from{opacity:0;transform:scale(.96) translateY(10px)}to{opacity:1;transform:none}}
+dialog::backdrop{background:#000d;backdrop-filter:blur(12px)}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:14px}
+.top h3{font-size:21px;letter-spacing:-.02em}
+dialog .stage{height:auto;min-height:0;padding:14px;cursor:default}
+dialog .stage.is-live{height:520px}
+dialog .stage.is-live .frame{height:100%}
+dialog .frame.clean{max-width:960px;margin:auto}
+.info{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:18px 4px 6px;color:#b9bbc1}
+.info li{margin-left:18px;margin-bottom:6px}
+.info .row{justify-content:flex-start;align-content:start}
+.info .row span{border:1px solid #fff2;border-radius:20px;padding:4px 12px;height:fit-content}
+#toast{position:fixed;left:50%;bottom:24px;z-index:80;background:#fff;color:#000;padding:12px 22px;border-radius:40px;font-weight:700;transform:translate(-50%,120px);visibility:hidden;transition:.4s var(--ease)}
+#toast.on{transform:translate(-50%);visibility:visible}
+
+@media(max-width:980px){
+  .grid{grid-template-columns:minmax(0,1fr)}
+  .bento{grid-template-columns:1fr 1fr}
+  .formats{grid-template-columns:1fr}
+  .stats{grid-template-columns:1fr 1fr}
+  .info{grid-template-columns:1fr}
+}
+
+/* Luxury Mobile Experience */
+@media(max-width:700px){
+  html{scroll-padding-top:84px}
+  /* Sleek single-row floating glass pill navbar */
+  header{inset:10px 12px auto;border-radius:99px;grid-template-columns:auto 1fr auto;padding:7px 8px 7px 14px;gap:8px;border:1px solid #ffffff1c;background:rgba(10,10,13,.76);box-shadow:0 14px 36px rgba(0,0,0,.6)}
+  header.scrolled{padding:7px 8px 7px 14px;background:rgba(10,10,13,.9)}
+  .brand{font-size:14px;gap:7px}
+  header nav{justify-content:center;gap:14px;font-size:12.5px}
+  header nav a:last-child{display:none}
+  .h-right .ghost{display:none}
+  .h-right .tg{min-height:32px;padding:0 13px;font-size:12px;background:#fff;color:#050506;border-color:#fff}
+
+  /* Editorial Mobile Hero */
+  .hero{min-height:100svh;justify-content:space-between;padding:86px 16px 20px}
+  .hero-main{display:flex;flex-direction:column;align-items:center;margin:auto 0}
+  .kicker{font-size:10.5px;padding:6px 12px;min-height:30px;max-width:100%;letter-spacing:.01em}
+  h1{font-size:clamp(1.95rem,8.4vw,2.6rem);line-height:1.06;margin:16px 0 12px;max-width:13em}
+  .hero p{font-size:14px;line-height:1.52;max-width:32ch;color:#a9acb5;text-wrap:balance}
+  .hero .cta-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;max-width:360px;margin-top:20px}
+  .hero .cta-row .pill{min-height:44px;padding:0 12px;font-size:13px;width:100%}
+
+  .hero-showcase{margin-top:22px;perspective:900px}
+  .hero-track{gap:12px;animation-duration:40s}
+  .mini-shot{width:236px;border-radius:12px}
+  .scroll{display:none}
+
+  .ticker{padding:11px 0}
+  .ticker-track{font-size:10.5px;gap:22px}
+
+  section{padding:52px 14px 0}
+  h2{font-size:1.75rem;margin-bottom:10px}
+  .lead{font-size:14px;margin-bottom:20px}
+
+  .stats{grid-template-columns:1fr 1fr;gap:10px;margin-bottom:38px}
+  .stat{padding:14px;border-radius:18px}
+  .stat b{font-size:1.5rem}
+  .stat span{font-size:11.5px}
+
+  /* Horizontal swipe filter chips on mobile */
+  .filter-wrap{align-items:stretch;gap:8px}
+  #filters,.niche-row{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;padding:2px 2px 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  #filters::-webkit-scrollbar,.niche-row::-webkit-scrollbar{display:none}
+  #filters .pill{min-height:36px;padding:0 14px;font-size:12.5px;flex:none}
+  .niche-btn{padding:6px 12px;font-size:12px;flex:none}
+
+  /* Tight 16:10 mobile card stage — zero ugly black bars */
+  .grid{gap:16px;margin-top:18px}
+  .card{padding:10px;border-radius:22px}
+  .stage{height:auto;aspect-ratio:16/10.3;padding:8px;border-radius:14px}
+  .meta{flex-direction:row;align-items:flex-end;gap:10px;padding:12px 4px 4px}
+  .meta h3{font-size:16px;line-height:1.25}
+  .meta small{font-size:12px;line-height:1.35}
+  .meta .pill{min-height:34px;padding:0 13px;font-size:12px}
+  .badge{font-size:10px;padding:2px 8px;margin-bottom:5px}
+
+  .bento{grid-template-columns:1fr;gap:12px}.w2,.h2{grid-column:auto;grid-row:auto}
+  .bento .card{padding:20px;border-radius:22px}
+  .bento h3{font-size:18px}
+  .contact{padding:26px 18px;border-radius:22px}
+  .contact h2{font-size:1.55rem}
+  .contact .actions{width:100%}
+  .contact .actions .pill{flex:1;min-width:140px;min-height:42px;font-size:13px}
+
+  dialog{padding:14px;border-radius:22px}
+  .top h3{font-size:17px}
+  dialog .stage{padding:6px;border-radius:14px}
+  dialog .stage.is-live{height:430px}
+  .frame.ph{width:100%;max-width:340px;border-radius:26px;border-width:5px}
+  .foot{flex-direction:column;align-items:flex-start;padding:28px 16px 36px;gap:10px}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  #loader{display:none!important}
+  .hero .kicker,.hero h1,.hero p,.hero .cta-row,.hero-showcase,.reveal{opacity:1!important;transform:none!important;filter:none!important}
+}
+</style>
+</head>
+<body>
+<div id="scroll-bar" aria-hidden="true"></div>
+
+<div id="loader" aria-hidden="true">
+  <div class="ld-brand"><i></i><span class="nick">siosse dev</span></div>
+  <div class="ld-bar"><span id="ld-fill"></span></div>
+  <div class="mono ld-num" id="ld-num">000%</div>
+</div>
+
+<div id="cursor" aria-hidden="true"><span>Открыть</span></div>
+
+<header id="hdr">
+  <div class="brand"><i class="brand-mark"></i><span class="nick"></span></div>
+  <nav><a href="#work">Работы</a><a href="#services">Услуги</a><a href="#contacts">Контакты</a></nav>
+  <div class="h-right">
+    <a class="pill ghost channel-link" target="_blank" rel="noopener">Канал с работами</a>
+    <a class="pill tg">Написать в TG</a>
+  </div>
+</header>
+
+<div class="hero">
+  <canvas id="bg" aria-hidden="true"></canvas>
+  <div class="hero-orb" aria-hidden="true"></div>
+
+  <div class="hero-main">
+    <span class="pill mono kicker"><i class="dot"></i>Сайты, запись и боты · запуск 1–2 дня</span>
+    <h1>Упаковываю бизнес так, <span class="grad-text">чтобы клиент записался</span>, а не ушёл к соседу</h1>
+    <p>Эффектные первые экраны, сайты под ключ, онлайн-запись и Telegram-боты для локального бизнеса и брендов: от автодетейлинга и ресторанов до недвижимости, клиник и SaaS.</p>
+    <div class="cta-row">
+      <a class="pill on tg magnetic">Обсудить проект</a>
+      <a class="pill magnetic" href="#work">Смотреть работы <span class="mono" id="hero-count" style="opacity:.65"></span></a>
+    </div>
+  </div>
+
+  <div class="hero-showcase" aria-label="Превью проектов">
+    <div class="hero-track" id="hero-track"></div>
+  </div>
+
+  <a class="scroll" href="#work"><i></i>Листайте вниз</a>
+</div>
+
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track" id="ticker-track">
+    <span>ДЕТЕЙЛИНГ <b>✦</b> БАРБЕРШОПЫ <b>✦</b> РЕСТОРАНЫ И КОФЕЙНИ <b>✦</b> НЕДВИЖИМОСТЬ <b>✦</b> АРХИТЕКТУРА <b>✦</b> КЛИНИКИ И БЬЮТИ <b>✦</b> ФИТНЕС <b>✦</b> БАНИ И SPA <b>✦</b> IT, SAAS &amp; AI <b>✦</b> TELEGRAM-БОТЫ <b>✦</b> ОНЛАЙН-ЗАПИСЬ <b>✦</b> </span>
+  </div>
+</div>
+
+<main>
+<section id="work">
+  <div class="stats reveal">
+    <div class="stat"><b id="stat-total" data-count="32">0</b><span>Готовых концептов и кейсов в каталоге</span></div>
+    <div class="stat"><b>1–2 дня</b><span>Средний срок сборки и запуска сайта</span></div>
+    <div class="stat"><b data-count="8">0</b><span>Отраслей: от локального сервиса до SaaS</span></div>
+    <div class="stat"><b>24/7</b><span>Автоматический приём заявок в Telegram</span></div>
+  </div>
+
+  <h2 class="reveal">Работы и концепты</h2>
+  <p class="lead reveal">Коллекция главных экранов, сайтов под разные ниши, систем онлайн-записи и Telegram-ботов. Нажмите на любую карточку, чтобы открыть полный просмотр или живое демо.</p>
+
+  <div class="filter-wrap reveal">
+    <div class="row" id="filters"></div>
+    <div class="niche-row" id="niche-filters"></div>
+  </div>
+  <div class="grid" id="works"></div>
+</section>
+
+<section id="services">
+  <h2 class="reveal">Как это помогает бизнесу</h2>
+  <div class="bento">
+    <div class="card w2 h2 reveal">
+      <div>
+        <h3>От первого экрана до заявки</h3>
+        <p>Не просто «красивый сайт», а понятный путь клиента: сильный визуал → доверие с первых секунд → запись или сообщение в Telegram.</p>
+      </div>
+      <ol class="steps">
+        <li><b>1</b>Подбираю концепцию и структуру под вашу нишу</li>
+        <li><b>2</b>Делаю эффектный адаптивный интерфейс с анимациями</li>
+        <li><b>3</b>Подключаю онлайн-запись, мессенджер или Telegram-бота</li>
+        <li><b>4</b>Запускаю под ключ и помогаю с доработками</li>
+      </ol>
+    </div>
+    <div class="card w2 reveal">
+      <h3>Вау-эффект и скорость</h3>
+      <div class="bars" aria-hidden="true"></div>
+      <p>Плавные микро-взаимодействия, быстрая загрузка без тяжёлых конструкторов и чёткий вид на телефонах.</p>
+    </div>
+    <div class="card reveal">
+      <h3>Любая ниша под задачу</h3>
+      <p>Бьюти, медицина, недвижимость, рестораны, авто, бренды и IT — легко адаптирую стиль под ваш продукт.</p>
+    </div>
+    <div class="card reveal">
+      <h3>Telegram как инструмент</h3>
+      <p>Канал с работами, мгновенные заявки в личку, бот для записи и ответов на частые вопросы.</p>
+    </div>
+  </div>
+
+  <div class="formats">
+    <div class="card fmt reveal">
+      <div>
+        <div class="fmt-top"><span class="badge">Формат 01</span><span class="mono fmt-time">от 24 часов</span></div>
+        <h3>Первый экран / Концепт</h3>
+        <p>Готовый продающий первый экран под вашу нишу — чтобы протестировать подачу и быстро обновиться.</p>
+      </div>
+      <ul>
+        <li>Упаковка оффера и визуала</li>
+        <li>Адаптив под телефон и ПК</li>
+        <li>Кнопка записи или перехода в TG</li>
+      </ul>
+      <a class="pill sm tg magnetic" style="width:fit-content">Запросить концепт ↗</a>
+    </div>
+
+    <div class="card fmt reveal">
+      <div>
+        <div class="fmt-top"><span class="badge">Формат 02</span><span class="mono fmt-time">1–2 дня</span></div>
+        <h3>Сайт под ключ</h3>
+        <p>Полноценный быстрый сайт с вау-анимациями, услугами, отзывами и приёмом заявок в Telegram.</p>
+      </div>
+      <ul>
+        <li>Дизайн и сборка без конструкторов</li>
+        <li>Плавные эффекты и высокая скорость</li>
+        <li>Помощь с доменом и запуском</li>
+      </ul>
+      <a class="pill sm on tg magnetic" style="width:fit-content">Обсудить сайт ↗</a>
+    </div>
+
+    <div class="card fmt reveal">
+      <div>
+        <div class="fmt-top"><span class="badge">Формат 03</span><span class="mono fmt-time">2–3 дня</span></div>
+        <h3>Сайт + Запись / TG-бот</h3>
+        <p>Связка сайта с онлайн-записью и Telegram-ботом: клиент выбирает услугу и время без звонков.</p>
+      </div>
+      <ul>
+        <li>Сценарии записи 24/7</li>
+        <li>Уведомления о заявках в Telegram</li>
+        <li>Удобная работа с телефона</li>
+      </ul>
+      <a class="pill sm tg magnetic" style="width:fit-content">Подключить запись ↗</a>
+    </div>
+  </div>
+</section>
+
+<section id="contacts">
+  <div class="card contact reveal">
+    <div>
+      <h2>Обсудим ваш проект</h2>
+      <p>Напишите в Telegram — отвечу, покажу подходящие референсы под вашу нишу и предложу быстрый формат запуска.</p>
+    </div>
+    <div class="actions">
+      <a class="pill on tg magnetic">Написать в Telegram</a>
+      <button class="pill magnetic" id="copy"></button>
+      <a class="pill ghost channel-link magnetic" target="_blank" rel="noopener">Канал с работами</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div>© <span class="nick"></span> · сайты, запись, Telegram-боты</div>
+  <div class="foot-links">
+    <a class="tg-link" target="_blank" rel="noopener">Telegram: <span class="tg-handle"></span></a>
+    <a class="channel-link" target="_blank" rel="noopener">t.me/portfoliosiosse</a>
+  </div>
+</footer>
+
+<dialog></dialog>
+<div id="toast" role="status">Скопировано!</div>
+
+<script>
+const ME = { name: 'siosse dev', tg: 'siosse', channel: 'https://t.me/portfoliosiosse' };
+const $ = (s, r=document) => r.querySelector(s);
+const $$ = (s, r=document) => [...r.querySelectorAll(s)];
+const el = (h) => { const t = document.createElement('template'); t.innerHTML = h.trim(); return t.content.firstChild; };
+
+const stack = {
+  site:['HTML / CSS / JS','Hero-концепт','Адаптив','Анимации'],
+  book:['JavaScript','Форма записи','CRM-ready','Адаптив'],
+  bot:['Telegram Bot API','Сценарии','Заявки в Telegram']
+};
+const tasks = {
+  site:['Сильный первый экран с вау-подачей и чётким оффером','Адаптив под телефон и десктоп, плавные анимации','Продуманная типографика и фокус на целевом действии'],
+  book:['Выбор услуги и времени без лишних шагов','Понятный сценарий записи с телефона','Готовность к подключению CRM и уведомлений'],
+  bot:['Ответы на частые вопросы и сбор заявок 24/7','Удобные кнопки сценариев вместо долгой переписки','Мгновенная передача контакта менеджеру в Telegram']
+};
+
+const P = [
+  // Top flagship showcase order
+  {id:'arpeggio', c:'site', n:'tech', tag:'Креативное агентство', t:'ARPEGGIO — смелое дизайн-агентство', d:'Сочный контраст синего и оранжевого, журнальная типографика и подписка на дизайн', img:'./assets/cases/tpl-arpeggio.webp', hero:true},
+  {id:'dentacure', c:'site', n:'beauty', tag:'Стоматология', t:'DENTACURE — современная клиника', d:'Русскоязычный концепт: 3D-визуал на первом экране, рейтинг доверия и запись в 1 клик', img:'./assets/cases/tpl-dentacure.webp', hero:true},
+  {id:'agent-kit', c:'site', n:'tech', tag:'SaaS / AI-платформа', t:'AGENT KIT — AI-среда разработки', d:'Строгий dark-mode интерфейс продукта прямо в первом экране', img:'./assets/cases/tpl-agent-kit.webp', hero:true},
+  {id:'apex', c:'site', n:'beauty', tag:'Фитнес / Коучинг', t:'APEX PHYSIQUE — персональный тренинг', d:'Русскоязычный концепт: чёрно-белая редакционная подача и бенто-блоки до/после', img:'./assets/cases/tpl-apex-physique.webp', hero:true},
+  {id:'corvo', c:'site', n:'food', tag:'Кофейня и обжарка', t:'CORVO — спешелти-кофейня', d:'Русскоязычный концепт: тёплая тёмная эстетика эспрессо-бара, сорта и поиск кофейни', img:'./assets/cases/tpl-corvo.webp', hero:true},
+  {id:'banya-book', c:'site', n:'local', tag:'Отдых и бани', t:'«БАННЫЙ ДВОР» — бронирование', d:'Загородный отдых: парные, чан, календарь бронирования', img:'./assets/cases/ru-final-banya-book.webp', hero:true},
+
+  {id:'aurevant', c:'site', n:'estate', tag:'Премиум-недвижимость', t:'AUREVANT — резиденции и виллы', d:'Тёмный архитектурный шик, карточка объекта и быстрый просмотр', img:'./assets/cases/tpl-aurevant.webp', hero:true},
+  {id:'aomi', c:'site', n:'food', tag:'Чайный дом', t:'AOMI — бутик-чайная и лаунж', d:'Русскоязычный концепт: кинематографичный пейзаж, утончённый serif и бронь зала', img:'./assets/cases/tpl-aomi.webp', hero:true},
+  {id:'detailing-911', c:'site', n:'local', tag:'Авто / Детейлинг', t:'«ДЕТЕЙЛИНГ 911» — премиальный детейлинг', d:'Красный неон, крупная типографика, услуги и запись на осмотр', img:'./assets/cases/ru-final-detailing-911.webp'},
+  {id:'brut', c:'site', n:'local', tag:'Барбершоп', t:'«BRUT» — барбершоп с характером', d:'Чёрный экран, смелая типографика, прайс и запись в один клик', img:'./assets/cases/ru-final-brut.webp'},
+  {id:'barbero', c:'site', n:'local', tag:'Барбершоп', t:'BARBERO — мужской барбершоп', d:'Русскоязычный концепт: ч/б портреты, дерзкий контраст и запись к мастеру', img:'./assets/cases/tpl-barbero.webp'},
+  {id:'polnoch', c:'site', n:'local', tag:'Бани и сауны', t:'«ПОЛНОЧЬ» — бани и сауны', d:'Конфигуратор бани под ключ, выбор печи и моделей', img:'./assets/cases/ru-final-banya.webp'},
+  {id:'chalet', c:'site', n:'estate', tag:'Загородные шале', t:'CHALET — загородные дома и шале', d:'Русскоязычный концепт: панорамный дом в горах и быстрый выбор дат', img:'./assets/cases/tpl-chalet.webp', hero:true},
+  {id:'nido', c:'site', n:'estate', tag:'Ретрит-отель', t:'NIDO — лесной ретрит и эко-дома', d:'Атмосферный деревянный дом в лесу, журнальный serif и геолокация', img:'./assets/cases/tpl-nido.webp'},
+  {id:'drkst', c:'site', n:'tech', tag:'Дизайн-студия', t:'DRKST — концептуальная студия', d:'Нестандартный 3D-бейдж по центру на чистом светлом фоне — цепляет сразу', img:'./assets/cases/tpl-drkst.webp', hero:true},
+  {id:'swissbrut', c:'site', n:'tech', tag:'Креативное агентство', t:'SWISS BRUT — брендинг-агентство', d:'Асимметричный сплит-экран, крупная швейцарская типографика и портрет', img:'./assets/cases/tpl-swissbrut.webp'},
+  {id:'chapters', c:'site', n:'tech', tag:'Продакшн-студия', t:'CHAPTERS — фото- и видеопродакшн', d:'Бруталистская сетка на весь экран, мощная графика и атмосфера', img:'./assets/cases/tpl-chapters.webp'},
+  {id:'tishina', c:'site', n:'beauty', tag:'SPA-пространство', t:'«ТИШИНА» — камерное SPA-пространство', d:'Атмосферный экран с крупной типографикой, программы и визит', img:'./assets/cases/ru-final-tishina.webp'},
+
+  {id:'aurevanto', c:'site', n:'food', tag:'Ресторан', t:'AUREVANTO — авторская кухня', d:'Русскоязычный концепт: тёмный editorial с красным акцентом и бронью стола', img:'./assets/cases/tpl-aurevanto.webp', hero:true},
+  {id:'accretion', c:'site', n:'tech', tag:'SaaS-продукт', t:'ACCRETION — таск-менеджер', d:'Светлый воздушный старт с 3D-сеткой и тёмным дашбордом внизу', img:'./assets/cases/tpl-accretion.webp', hero:true},
+  {id:'aerosound', c:'site', n:'tech', tag:'E-commerce / Гаджет', t:'AEROSOUND — лендинг наушников', d:'Продуктовый минимализм в духе Braun/Apple с выбором цвета и спеками', img:'./assets/cases/tpl-aerosound.webp', hero:true},
+  {id:'aluna', c:'site', n:'beauty', tag:'Пилатес и велнес', t:'ALUNA — студия йоги и пилатеса', d:'Мягкая живая фотография, тёплая палитра и социальное доказательство', img:'./assets/cases/tpl-aluna.webp', hero:true},
+  {id:'arkitekt', c:'site', n:'estate', tag:'Архитектура', t:'ARKITEKT — архитектурное бюро', d:'Чистая швейцарская сетка, крупный фасад и слайдер избранных проектов', img:'./assets/cases/tpl-aarkitekt.webp'},
+  {id:'beautys', c:'site', n:'beauty', tag:'Косметология', t:'BEAUTYS — клиника дерматологии', d:'Русскоязычный концепт: клиника косметологии, врачи и запись на консультацию', img:'./assets/cases/tpl-beautys.webp'},
+  {c:'site', n:'food', tag:'Кофейня / Бистро', t:'BISTORIA — городское бистро', d:'Тёплый светлый стиль, уютное фото зала и мгновенный переход в меню', img:'./assets/cases/tpl-bistoria.webp'},
+  {c:'site', n:'food', tag:'Арт-кофейня', t:'MOKA — молодёжное кафе', d:'Смелая акцидентная типографика поверх живого кадра — цепляет взгляд', img:'./assets/cases/tpl-cafe-moka.webp'},
+  {c:'site', n:'tech', tag:'Маркетинг-агентство', t:'ADSCALE — performance-агентство', d:'Лёгкий светлый лендинг с экраном iPhone и пушами заказов', img:'./assets/cases/tpl-adscale.webp'},
+  {c:'site', n:'estate', tag:'Дизайн интерьеров', t:'AESTHA — студия интерьеров', d:'Максимально чистый минимализм и акцент на жилых пространствах', img:'./assets/cases/tpl-aestha.webp'},
+  {c:'site', n:'tech', tag:'Бренд косметики', t:'ALL NATURAL — уходовый бренд', d:'Минималистичная презентация флагманского продукта на оливковом фоне', img:'./assets/cases/tpl-all-natural.webp'},
+
+  {c:'book', n:'local', tag:'Веб-запись', t:'«СЛОТ» — онлайн-запись', d:'Веб-приложение записи: услуга, мастер, дата и время + живое демо', img:'./assets/cases/ru-final-booking.webp', demo:{c:'book',q:[['Услуга',['Керамика 9H','Полировка','Химчистка']],['Мастер',['Артём Волков','Дмитрий Соколов','Любой мастер']],['Время',['10:00','13:00','16:30','18:30']]]}},
+  {c:'bot', n:'beauty', tag:'Telegram-бот', t:'«Мягкая Запись» — Telegram-бот', d:'Бот для салона: услуги, слоты, подтверждение и напоминание', img:'./assets/cases/ru-final-tgbot.webp', start:'m'},
+  {c:'bot', n:'beauty', tag:'Telegram-бот', t:'«Запишись» — бот онлайн-записи', d:'Услуги, выбор мастера, свободные слоты и подтверждение в чате', img:'./assets/cases/ru-final-tgbot-zapishis.webp', start:'z'}
+];
+
+function shotFrame(p, eager){
+  return el(`<div class="frame clean"><div class="shot-wrap"><img class="shot" src="${p.img}" alt="${p.t}" loading="${eager?'eager':'lazy'}"${eager?' fetchpriority="high"':''} decoding="async"></div></div>`);
+}
+
+function book(p){
+  const n = el('<div class="wid" aria-live="polite"></div>');
+  let a = {};
+  const draw = (done) => {
+    if(done){
+      n.innerHTML = `<div class="ok"><i>✓</i><h3>Заявка собрана</h3><p>${Object.values(a).join(' · ')}</p><p class="mono" style="margin-top:8px;color:#9a9da3">Демо-интерфейс записи. В рабочей версии заявка улетает в Telegram/CRM.</p><br><button class="pill">Собрать ещё раз</button></div>`;
+      $('button', n).onclick = () => { a = {}; draw(false); };
+      return;
+    }
+    n.innerHTML = `<h3 style="font-size:20px;letter-spacing:-.02em">${p.t}</h3><p style="color:#9a9da3;margin-bottom:6px">Выберите параметры — интерфейс подскажет следующий шаг.</p>` +
+      p.q.map(([label, opts], i) => `<label>${label}</label><div class="opts">${opts.map(v=>`<button class="tile${a[i]===v?' on':''}" data-i="${i}" data-v="${v}">${v}</button>`).join('')}</div>`).join('') +
+      (p.instant ? '<p class="mono" style="color:#8b8e94">Свободные слоты обновляются автоматически.</p>' : `<button class="btn go" ${Object.keys(a).length < p.q.length ? 'disabled style="opacity:.45"' : ''}>Подтвердить запись</button>`);
+    $$('.tile', n).forEach(b => b.onclick = () => { a[b.dataset.i] = b.dataset.v; draw(p.instant && Object.keys(a).length === p.q.length); });
+    const go = $('.go', n); if(go) go.onclick = () => draw(true);
+  };
+  draw(false);
+  return n;
+}
+
+const B = {
+  z: ['Здравствуйте! Я бот салона «Лилия» 🌸 Выберите услугу:', [['Маникюр · 2 800 ₽','z1'],['Стрижка и укладка · 3 200 ₽','z1'],['Окрашивание · 5 500 ₽','z1']]],
+  z1:['Отлично! Выберите мастера:', [['Анна · 12 лет опыта','z2'],['Мария','z2'],['Любой свободный','z2']]],
+  z2:['Свободное время на завтра, 27 декабря:', [['10:00','sent'],['12:30','sent'],['15:00','sent'],['18:30','sent']]],
+  m: ['Здравствуйте! Я бот салона «Мягкость» 🌿 Запишу на услугу за три касания.', [['Стрижка и укладка · 3 200 ₽','m1'],['Маникюр · 2 800 ₽','m1'],['Уходовый ритуал · 4 500 ₽','m1']]],
+  m1:['Выберите удобное время:', [['Завтра 11:00','done'],['Завтра 14:30','done'],['Завтра 17:00','done']]],
+  done:['Готово! Заявка передана менеджеру. Напомним за 2 часа до визита.', [['В начало','m']]],
+  sent:['Заявка отправлена! Менеджер подтвердит визит в Telegram.', [['Новая запись','z']]]
+};
+
+function bot(p){
+  const n = el(`<div style="display:contents"><div class="tg-head"><i>✦</i><div><b>${p.t}</b><small>бот · онлайн</small></div></div><div class="chat" aria-live="polite"></div></div>`);
+  const chat = $('.chat', n);
+  const say = (t, me) => chat.append(el(`<div class="msg ${me?'me':''}">${t}</div>`));
+  const step = (k) => {
+    const node = B[k]; if(!node) return;
+    const [t, btns] = node;
+    say(t);
+    const kb = el('<div class="kb"></div>');
+    btns.forEach(([label, to]) => {
+      const b = el(`<button>${label}</button>`);
+      b.onclick = () => { $$('.kb', chat).forEach(x=>x.remove()); say(label, true); step(to); chat.scrollTop = chat.scrollHeight; };
+      kb.append(b);
+    });
+    chat.append(kb);
+  };
+  step(p.start);
+  return n;
+}
+
+function makeFrame(p, ph){
+  const label = p.c === 'book' ? 'Виджет записи' : 'Telegram-бот';
+  const f = el(`<div class="frame${ph?' ph':''}">${p.c==='bot' ? '' : `<div class="bar mono"><i></i><i></i><i></i><span>${label}</span></div>`}<div class="body"></div></div>`);
+  $('.body', f).append(p.c === 'book' ? book(p) : bot(p));
+  return f;
+}
+
+const tgUrl = 'https://t.me/' + ME.tg;
+const dlg = $('dialog');
+function openCase(p){
+  const hasLive = !!(p.demo || p.c === 'bot');
+  dlg.innerHTML = `
+    <div class="top">
+      <div>
+        <span class="badge">${p.tag || 'Кейс'}</span>
+        <h3>${p.t}</h3>
+      </div>
+      <button class="pill sm" id="dlgClose">Закрыть</button>
+    </div>
+    <div class="row" style="justify-content:space-between;align-items:center;margin-bottom:14px">
+      <div class="row" style="justify-content:flex-start">
+        ${hasLive ? '<button class="pill sm on" id="modeShot">Макет</button><button class="pill sm" id="modeLive">Живое демо</button>' : '<span class="mono" style="color:var(--muted)">Главный экран · 1440×900</span>'}
+      </div>
+      <a class="pill sm on" href="${tgUrl}" target="_blank" rel="noopener">Хочу похожий проект ↗</a>
+    </div>
+    <div class="stage"></div>
+    <div class="info">
+      <div><p style="margin-bottom:10px;color:#e7e7ea">${p.d}</p><ul>${(tasks[p.c]||tasks.site).map(x=>`<li>${x}</li>`).join('')}</ul></div>
+      <div class="row mono">${(stack[p.c]||stack.site).map(x=>`<span>${x}</span>`).join('')}</div>
+    </div>`;
+
+  const stage = $('.stage', dlg);
+  const shotBtn = $('#modeShot', dlg);
+  const liveBtn = $('#modeLive', dlg);
+  const demoObj = p.demo ? { ...p.demo, t: p.t } : p;
+
+  const render = (mode) => {
+    stage.innerHTML = '';
+    stage.classList.toggle('is-live', mode === 'live');
+    if(mode === 'live'){
+      const f = makeFrame(demoObj, false);
+      f.classList.add('ph');
+      stage.append(f);
+    } else {
+      stage.append(el(`<div class="frame clean"><div class="shot-wrap"><img class="shot" src="${p.img}" alt="${p.t}"></div></div>`));
+    }
+    if(shotBtn) shotBtn.classList.toggle('on', mode === 'shot');
+    if(liveBtn) liveBtn.classList.toggle('on', mode === 'live');
+  };
+  if(shotBtn) shotBtn.onclick = () => render('shot');
+  if(liveBtn) liveBtn.onclick = () => render('live');
+  $('#dlgClose', dlg).onclick = () => dlg.close();
+  render('shot');
+  dlg.showModal();
+}
+dlg.onclick = (e) => { if(e.target === dlg) dlg.close(); };
+
+// Populate hero 3D showcase marquee
+const heroItems = P.filter(x => x.hero);
+const track = $('#hero-track');
+[...heroItems, ...heroItems].forEach(p => {
+  const item = el(`<div class="mini-shot"><img src="${p.img}" alt="${p.t}" loading="eager" fetchpriority="high" decoding="async"><div class="mini-cap"><b>${p.t.split(' — ')[0]}</b><span>${p.tag}</span></div></div>`);
+  item.onclick = () => openCase(p);
+  track.append(item);
+});
+
+const ticker = $('#ticker-track');
+ticker.innerHTML += ticker.innerHTML;
+
+// Render portfolio grid
+const grid = $('#works');
+P.forEach((p, idx) => {
+  const c = el(`<article class="card reveal" data-c="${p.c}" data-n="${p.n||'local'}" style="transition-delay:${(idx%4)*0.06}s"><div class="stage"></div><div class="meta"><div><span class="badge">${p.tag}</span><h3>${p.t}</h3><small>${p.d}</small></div><button class="pill sm">Открыть</button></div></article>`);
+  $('.stage', c).append(shotFrame(p, idx < 6));
+  $('.stage', c).onclick = () => openCase(p);
+  $('.meta button', c).onclick = () => openCase(p);
+  grid.append(c);
+});
+
+// Filters
+let activeCat = '';
+let activeNiche = '';
+const applyFilters = () => {
+  $$('#works .card').forEach(x => {
+    const okCat = !activeCat || x.dataset.c === activeCat;
+    const okNiche = !activeNiche || x.dataset.n === activeNiche;
+    x.hidden = !(okCat && okNiche);
+    if(!x.hidden) x.classList.add('in');
+  });
+};
+
+const cats = [
+  ['Все работы', '', P.length],
+  ['Сайты', 'site', P.filter(x=>x.c==='site').length],
+  ['Онлайн-запись', 'book', P.filter(x=>x.c==='book').length],
+  ['Telegram-боты', 'bot', P.filter(x=>x.c==='bot').length]
+];
+cats.forEach(([label, k, cnt], i) => {
+  const b = el(`<button class="pill${i===0?' on':''}">${label} <span class="mono" style="opacity:.62">${cnt}</span></button>`);
+  b.onclick = () => {
+    activeCat = k;
+    $$('#filters button').forEach(x=>x.classList.toggle('on', x===b));
+    applyFilters();
+  };
+  $('#filters').append(b);
+});
+
+const niches = [
+  ['Все ниши',''],
+  ['Авто, барберы и бани','local'],
+  ['Рестораны и кофейни','food'],
+  ['Недвижимость и архитектура','estate'],
+  ['Бьюти, фитнес и клиники','beauty'],
+  ['IT, SaaS и бренды','tech']
+];
+niches.forEach(([label, k], i) => {
+  const b = el(`<button class="niche-btn${i===0?' on':''}">${label}</button>`);
+  b.onclick = () => {
+    activeNiche = k;
+    $$('#niche-filters button').forEach(x=>x.classList.toggle('on', x===b));
+    applyFilters();
+  };
+  $('#niche-filters').append(b);
+});
+
+$('#hero-count').textContent = P.length;
+$('#stat-total').dataset.count = P.length;
+$('.bars').innerHTML = Array.from({length:12}, (_,i)=>`<i style="animation-delay:${-i*.35}s"></i>`).join('');
+
+// Deep-link support for cold outreach (?niche=beauty, ?cat=bot, ?case=dentacure)
+(() => {
+  const qp = new URLSearchParams(location.search);
+  const qCat = qp.get('cat');
+  const qNiche = qp.get('niche');
+  const qCase = qp.get('case');
+  if(qCat){
+    const btn = $$('#filters button').find((_, i) => cats[i][1] === qCat);
+    if(btn) btn.click();
+  }
+  if(qNiche){
+    const btn = $$('#niche-filters button').find((_, i) => niches[i][1] === qNiche);
+    if(btn) btn.click();
+  }
+  if(qCat || qNiche){
+    setTimeout(() => $('#work')?.scrollIntoView({ behavior: 'smooth' }), 350);
+  }
+  if(qCase){
+    const found = P.find(x => x.id === qCase);
+    if(found) setTimeout(() => openCase(found), 450);
+  }
+})();
+
+// 3D Card Tilt & Glare + Magnetic Buttons + Custom Cursor
+const cursor = $('#cursor');
+let cx = -100, cy = -100, tx = -100, ty = -100;
+const finePointer = matchMedia('(hover:hover) and (pointer:fine)').matches;
+const reducedMotion = matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+if(finePointer && !reducedMotion){
+  addEventListener('pointermove', e => {
+    tx = e.clientX; ty = e.clientY;
+    cursor.classList.add('active');
+    const onCard = !!e.target.closest('#works .stage, .mini-shot');
+    const onBtn = !onCard && !!e.target.closest('.pill, a, button');
+    cursor.classList.toggle('hover-card', onCard);
+    cursor.classList.toggle('hover-btn', onBtn);
+  });
+  addEventListener('pointerleave', () => cursor.classList.remove('active'));
+  (function moveCursor(){
+    cx += (tx - cx) * 0.2;
+    cy += (ty - cy) * 0.2;
+    cursor.style.left = cx + 'px';
+    cursor.style.top = cy + 'px';
+    requestAnimationFrame(moveCursor);
+  })();
+}
+
+document.addEventListener('pointermove', e => {
+  const c = e.target.closest('.card');
+  if(c){
+    const r = c.getBoundingClientRect();
+    const x = e.clientX - r.left, y = e.clientY - r.top;
+    c.style.setProperty('--mouse-x', x + 'px');
+    c.style.setProperty('--mouse-y', y + 'px');
+    if(finePointer && !reducedMotion && c.closest('#works')){
+      const rx = ((y / r.height) - 0.5) * -5.2;
+      const ry = ((x / r.width) - 0.5) * 5.2;
+      c.style.transform = `perspective(1000px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-4px)`;
+    }
+  }
+  const m = e.target.closest('.magnetic');
+  if(m && finePointer && !reducedMotion){
+    const r = m.getBoundingClientRect();
+    const dx = (e.clientX - (r.left + r.width/2)) * 0.18;
+    const dy = (e.clientY - (r.top + r.height/2)) * 0.25;
+    m.style.transform = `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px)`;
+  }
+});
+
+document.addEventListener('pointerout', e => {
+  const c = e.target.closest('#works .card');
+  if(c && !c.contains(e.relatedTarget)) c.style.transform = '';
+  const m = e.target.closest('.magnetic');
+  if(m && !m.contains(e.relatedTarget)) m.style.transform = '';
+});
+
+const sbar = $('#scroll-bar'), hdr = $('#hdr');
+addEventListener('scroll', () => {
+  const h = document.documentElement;
+  const pct = (h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight)) * 100;
+  sbar.style.width = pct.toFixed(2) + '%';
+  hdr.classList.toggle('scrolled', h.scrollTop > 30);
+}, { passive: true });
+
+const io = new IntersectionObserver(entries => {
+  entries.forEach(en => {
+    if(!en.isIntersecting) return;
+    en.target.classList.add('in');
+    en.target.querySelectorAll('[data-count]').forEach(el => {
+      if(el.dataset.done) return;
+      el.dataset.done = '1';
+      const target = +el.dataset.count;
+      let cur = 0;
+      const step = Math.max(1, Math.ceil(target / 24));
+      const t = setInterval(() => {
+        cur = Math.min(target, cur + step);
+        el.textContent = cur + (target >= 20 ? '+' : '');
+        if(cur >= target) clearInterval(t);
+      }, 28);
+    });
+    io.unobserve(en.target);
+  });
+}, { threshold: 0.12 });
+$$('.reveal').forEach(el => io.observe(el));
+
+$$('.nick').forEach(x => x.textContent = ME.name);
+$$('.tg').forEach(a => { a.href = tgUrl; a.target = '_blank'; a.rel = 'noopener'; });
+$$('.tg-link').forEach(a => { a.href = tgUrl; });
+$$('.tg-handle').forEach(x => x.textContent = '@' + ME.tg);
+$$('.channel-link').forEach(a => { a.href = ME.channel; });
+
+const cp = $('#copy'), toast = $('#toast');
+cp.textContent = 'Скопировать @' + ME.tg;
+cp.onclick = async () => {
+  try { await navigator.clipboard.writeText('@' + ME.tg); toast.textContent = 'Скопировано!'; }
+  catch { toast.textContent = 'Скопируйте: @' + ME.tg; }
+  toast.classList.add('on'); setTimeout(()=>toast.classList.remove('on'), 2200);
+};
+
+// Preloader sequence
+(() => {
+  const loader = $('#loader'), fill = $('#ld-fill'), num = $('#ld-num');
+  if(reducedMotion || !loader){ document.body.classList.add('ready'); return; }
+  let p = 0;
+  const iv = setInterval(() => {
+    p = Math.min(100, p + Math.floor(Math.random() * 24) + 14);
+    fill.style.width = p + '%';
+    num.textContent = String(p).padStart(3, '0') + '%';
+    if(p >= 100){
+      clearInterval(iv);
+      setTimeout(() => {
+        loader.classList.add('done');
+        document.body.classList.add('ready');
+      }, 140);
+    }
+  }, 65);
+})();
+
+// Interactive WebGL shader background (Luxury monochrome platinum + warm obsidian glow)
+(() => {
+  const cv = $('#bg');
+  const g = cv.getContext('webgl');
+  if(!g){ cv.style.background='radial-gradient(60% 35% at 30% 50%,#ffffff22,#0000)'; return; }
+  const pr = g.createProgram();
+  [[35633,'attribute vec2 p;void main(){gl_Position=vec4(p,0,1);}'],[35632,`precision mediump float;uniform vec2 r,m;uniform float t;
+float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5);}
+float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}
+float fb(vec2 p){return .55*n(p)+.3*n(p*2.1)+.15*n(p*4.3);}
+void main(){vec2 u=gl_FragCoord.xy/r,v=u-m;float push=exp(-dot(v,v)*12.);
+vec2 p=u+v*push*.52;float q=fb(p*2.2+t*.1);vec2 w=p+vec2(q,fb(p*2.-t*.08))*.38;
+float c=0.;
+for(int i=0;i<3;i++){float k=float(i);
+float y=.78-.55*w.x+.13*sin(w.x*(4.+k*2.)+t*(.38+k*.14)+k*2.)-k*.07+.12;
+float d=w.y-y;
+c+=(.0032/(abs(d)+.008)+exp(-abs(d)*(d>0.?8.:20.))*.32*fb(vec2(w.x*3.-t*.11,d*12.+k)))*(1.-k*.2);}
+c+=pow(fb(w*3.+q),3.)*.2+push*.1;
+vec2 z=u-vec2(.5,.52);c*=1.-.5*exp(-dot(z,z)*9.);
+vec3 col=vec3(.02+c*.76)*vec3(1.02,1.0,0.97)+vec3(.07,.065,.06)*push;
+gl_FragColor=vec4(col,1);}`]].forEach(([k,s])=>{
+    const o=g.createShader(k); g.shaderSource(o,s); g.compileShader(o); g.attachShader(pr,o);
+  });
+  g.linkProgram(pr); g.useProgram(pr);
+  g.bindBuffer(34962,g.createBuffer()); g.bufferData(34962,new Float32Array([-1,-1,3,-1,-1,3]),35044);
+  g.enableVertexAttribArray(0); g.vertexAttribPointer(0,2,5126,false,0,0);
+  const [R,M,T]=['r','m','t'].map(x=>g.getUniformLocation(pr,x));
+  let tx=.28,ty=.52,x=tx,y=ty,seen=true;
+  addEventListener('pointermove',e=>{const b=cv.getBoundingClientRect(); tx=(e.clientX-b.left)/b.width; ty=1-(e.clientY-b.top)/b.height;});
+  new IntersectionObserver(e=>seen=e[0].isIntersecting).observe(cv);
+  const draw=(ms)=>{const w=cv.clientWidth*.6|0,h=cv.clientHeight*.6|0; if(cv.width!=w||cv.height!=h){cv.width=w;cv.height=h;g.viewport(0,0,w,h);} x+=(tx-x)*.05; y+=(ty-y)*.05; g.uniform2f(R,w,h); g.uniform2f(M,x,y); g.uniform1f(T,ms/1000); g.drawArrays(4,0,3);};
+  if(reducedMotion){ draw(0); addEventListener('resize',()=>draw(0)); }
+  else { (function loop(ms){ if(seen) draw(ms); requestAnimationFrame(loop); })(0); }
+})();
+</script>
+</body>
+</html>
